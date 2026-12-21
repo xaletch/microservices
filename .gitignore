@@ -1,0 +1,7 @@
+/packages/
+.env
+.env.*
+!.env.example
+.yarn/*
+.DS_Store
+.vscode
