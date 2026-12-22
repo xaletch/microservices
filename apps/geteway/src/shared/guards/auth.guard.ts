@@ -3,7 +3,7 @@ import {
 	type ExecutionContext,
 	HttpException,
 	HttpStatus,
-	Injectable,
+	Injectable
 } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { type Request } from "express";
@@ -19,19 +19,25 @@ export class AuthGuard implements CanActivate {
 		const token = this.getToken(req);
 
 		if (!token)
-			throw new HttpException({
-				status: HttpStatus.UNAUTHORIZED,
-				message: "Сессия истекла"
-			}, HttpStatus.UNAUTHORIZED);
+			throw new HttpException(
+				{
+					status: HttpStatus.UNAUTHORIZED,
+					message: "Сессия истекла"
+				},
+				HttpStatus.UNAUTHORIZED
+			);
 
 		try {
 			const userId = await verifyToken(this.js, token);
 			req.user = { id: userId };
 		} catch {
-			throw new HttpException({
-				status: HttpStatus.UNAUTHORIZED,
-				message: "Сессия истекла"
-			}, HttpStatus.UNAUTHORIZED);
+			throw new HttpException(
+				{
+					status: HttpStatus.UNAUTHORIZED,
+					message: "Сессия истекла"
+				},
+				HttpStatus.UNAUTHORIZED
+			);
 		}
 
 		return true;
@@ -41,10 +47,13 @@ export class AuthGuard implements CanActivate {
 		const [type, token] = req.headers.authorization?.split(" ") ?? [];
 
 		if (type !== "Bearer" || !token)
-			throw new HttpException({
-				status: HttpStatus.UNAUTHORIZED,
-				message: "Сессия истекла"
-			}, HttpStatus.UNAUTHORIZED);
+			throw new HttpException(
+				{
+					status: HttpStatus.UNAUTHORIZED,
+					message: "Сессия истекла"
+				},
+				HttpStatus.UNAUTHORIZED
+			);
 
 		return token;
 	}

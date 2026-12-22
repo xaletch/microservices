@@ -1,8 +1,8 @@
+import { GRPC_LOADER } from "@lidproject/contracts";
 import { type INestApplication } from "@nestjs/common";
 import { type ConfigService } from "@nestjs/config";
 import { MicroserviceOptions, Transport } from "@nestjs/microservices";
 import { grpcPackages, grpcProtoPaths } from "./grpc.options";
-import { GRPC_LOADER } from "@lidproject/contracts";
 
 export function createGrpcServer(app: INestApplication, config: ConfigService) {
 	const url = config.getOrThrow<string>("URL");

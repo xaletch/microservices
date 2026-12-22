@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from "@nestjs/config";
 import { JwtModule } from "@nestjs/jwt";
 import { AuthModule } from "@/modules/auth/auth.module";
 import { AppController } from "./app.controller";
+import { UserModule } from "./modules/user/user.module";
 
 @Module({
 	imports: [
@@ -13,6 +14,7 @@ import { AppController } from "./app.controller";
 			useFactory: (cfg: ConfigService) => ({ secret: cfg.getOrThrow<string>("JWT_USER_SECRET") })
 		}),
 		AuthModule,
+		UserModule
 	],
 	controllers: [AppController]
 })

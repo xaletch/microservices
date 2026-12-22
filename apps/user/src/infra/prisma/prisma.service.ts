@@ -1,36 +1,36 @@
-import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { PrismaClient } from "./generated/client";
+import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "./generated/client";
 
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
-  private readonly logger = new Logger(PrismaService.name);
+	private readonly logger = new Logger(PrismaService.name);
 
-  constructor(cs: ConfigService) {
-    const adapter = new PrismaPg({
-      connectionString: cs.getOrThrow<"string">("POSTGRES_DATABASE_URL"),
-    });
-    super({ adapter });
-  }
+	constructor(cs: ConfigService) {
+		const adapter = new PrismaPg({
+			connectionString: cs.getOrThrow<"string">("POSTGRES_DATABASE_URL")
+		});
+		super({ adapter });
+	}
 
-  async onModuleDestroy() {
-    try {
-      await this.$connect();
-      this.logger.log("DB CONNECTION");
-    } catch (err) {
-      this.logger.error("CONNECT DATABASE ERROR ", err);
-      throw err;
-    }
-  }
+	async onModuleInit() {
+		try {
+			await this.$connect();
+			this.logger.log("DB CONNECTION");
+		} catch (err) {
+			this.logger.error("CONNECT DATABASE ERROR ", err);
+			throw err;
+		}
+	}
 
-  async onModuleInit() {
-    try {
-      await this.$disconnect();
-      this.logger.log("DB DISCONNECT");
-    } catch (err) {
-      this.logger.error("DB DISCONNECT ERROR ", err);
-      throw err;
-    }
-  }
+	async onModuleDestroy() {
+		try {
+			await this.$disconnect();
+			this.logger.log("DB DISCONNECT");
+		} catch (err) {
+			this.logger.error("DB DISCONNECT ERROR ", err);
+			throw err;
+		}
+	}
 }

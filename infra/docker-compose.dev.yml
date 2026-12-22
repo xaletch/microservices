@@ -14,8 +14,24 @@ services:
     networks:
       - microservice
 
+  rabbitmq:
+    container_name: rabbitmq
+    image: rabbitmq:4.4.2-management
+    restart: always
+    ports:
+      - 5672:5672
+      - 15672:15672
+    environment:
+      - RABBITMQ_DEFAULT_USER=${RABBITMQ_DEFAULT_USER}
+      - RABBITMQ_DEFAULT_PASS=${RABBITMQ_DEFAULT_PASS}
+    volumes:
+      - rabbitmq_microservice_data:/var/lib/rabbitmq
+    networks:
+      - microservice
+
 volumes:
   postgres_microservice_data:
+  rabbitmq_microservice_data:
 
 networks:
   microservice:

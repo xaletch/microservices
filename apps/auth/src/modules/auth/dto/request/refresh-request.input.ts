@@ -1,6 +1,6 @@
 import { IsString } from "class-validator";
 
 export class RefreshRequestInput {
-  @IsString()
-  refresh_token: string;
+	@IsString()
+	refresh_token: string;
 }
