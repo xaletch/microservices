@@ -1,3 +1,4 @@
+import { InfoResponse } from "@lidproject/contracts/gen/auth/v1/auth";
 import { Injectable } from "@nestjs/common";
 import argon2 from "argon2";
 import { PrismaService } from "@/infra";
@@ -48,7 +49,7 @@ export class AuthRepo {
 		return await argon2.verify(hash, password);
 	}
 
-	async account(accountId: string) {
+	async account(accountId: string): Promise<InfoResponse | null> {
 		const account = await this.prisma.account.findUnique({
 			where: { id: accountId },
 			select: { id: true, phone: true, email: true }

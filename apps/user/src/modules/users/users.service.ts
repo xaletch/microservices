@@ -1,17 +1,27 @@
+import { RpcStatus } from "@lidproject/common";
 import { AccountCreated } from "@lidproject/contracts";
+import { UserMeResponse } from "@lidproject/contracts/gen/user/v1/user";
 import { Injectable } from "@nestjs/common";
-import { PrismaService } from "@/infra";
+import { RpcException } from "@nestjs/microservices";
+import { UserRepo } from "./user.repo";
 
 @Injectable()
 export class UsersService {
-	constructor(private readonly prisma: PrismaService) {}
+	constructor(private readonly userRepo: UserRepo) {}
 
-	async createIfNotExist(data: AccountCreated) {
-		const user = await this.prisma.user.upsert({
-			where: { id: data.id },
-			update: {},
-			create: { id: data.id, firstName: data.first_name, lastName: data.last_name }
-		});
+	async create(data: AccountCreated): Promise<void> {
+		await this.userRepo.createIfNotExist(data);
+		return undefined;
+	}
+
+	async me(id: string): Promise<UserMeResponse> {
+		const user = await this.userRepo.getMe(id);
+
+		if (!user)
+			throw new RpcException({
+				code: RpcStatus.NOT_FOUND,
+				message: "Аккаунт не найден или был удален"
+			});
 
 		return user;
 	}

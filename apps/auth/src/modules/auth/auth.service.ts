@@ -1,7 +1,10 @@
 import { RpcStatus } from "@lidproject/common";
 import {
+	AuthResponse,
+	InfoResponse,
 	LoginRequest,
 	LogoutRequest,
+	LogoutResponse,
 	RefreshRequest
 } from "@lidproject/contracts/gen/auth/v1/auth";
 import { Injectable } from "@nestjs/common";
@@ -21,7 +24,7 @@ export class AuthService {
 
 	private readonly dummyHash = argon2.hash("hash");
 
-	async register(req: RegisterRequestInput) {
+	async register(req: RegisterRequestInput): Promise<AuthResponse> {
 		const email = req.email.trim().toLowerCase();
 
 		try {
@@ -41,7 +44,7 @@ export class AuthService {
 		}
 	}
 
-	async login(req: LoginRequest) {
+	async login(req: LoginRequest): Promise<AuthResponse> {
 		const account = await this.authRepo.findByEmail(req.email);
 
 		const hash = account?.passwordHash ?? (await this.dummyHash);
@@ -65,11 +68,23 @@ export class AuthService {
 		};
 	}
 
-	refresh(req: RefreshRequest) {
+	refresh(req: RefreshRequest): Promise<AuthResponse> {
 		return this.tokenService.refresh(req.refresh_token);
 	}
 
-	logout(data: LogoutRequest) {
+	logout(data: LogoutRequest): Promise<LogoutResponse> {
 		return this.tokenService.logout(data.refresh_token);
+	}
+
+	async account(profileId: string): Promise<InfoResponse> {
+		const account = await this.authRepo.account(profileId);
+
+		if (!account)
+			throw new RpcException({
+				code: RpcStatus.NOT_FOUND,
+				message: "Аккаунт не найден или был удален"
+			});
+
+		return account;
 	}
 }
