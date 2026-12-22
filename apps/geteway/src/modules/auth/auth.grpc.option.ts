@@ -9,6 +9,6 @@ export const grpcOptions: Omit<NonNullable<GrpcOptions["options"]>, "url"> = {
 		enums: String,
 		keepCase: true,
 		defaults: true,
-		oneofs: true,
+		oneofs: true
 	}
 };

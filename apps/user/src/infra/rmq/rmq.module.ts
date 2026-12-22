@@ -1,10 +1,10 @@
 import { Global, Module } from "@nestjs/common";
-import { RmqService } from "./rmq.service";
 import { AckInterceptor } from "./interceptors";
+import { RmqService } from "./rmq.service";
 
 @Global()
 @Module({
-  providers: [RmqService, AckInterceptor],
-  exports: [RmqService],
+	providers: [RmqService, AckInterceptor],
+	exports: [RmqService]
 })
 export class RmqModule {}

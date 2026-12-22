@@ -1,6 +1,13 @@
+import type {
+	RegisterRequest,
+	AuthResponse,
+	RefreshRequest,
+	LoginRequest,
+	LogoutRequest,
+	LogoutResponse
+} from "@lidproject/contracts/gen/auth/v1/auth";
 import { Controller } from "@nestjs/common";
 import { GrpcMethod } from "@nestjs/microservices";
-import type { RegisterRequest, AuthResponse, RefreshRequest, LoginRequest, LogoutRequest, LogoutResponse } from "@lidproject/contracts/gen/auth/v1/auth";
 import { AuthService } from "./auth.service";
 
 @Controller("auth")

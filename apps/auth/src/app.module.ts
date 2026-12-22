@@ -1,9 +1,9 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
-import { AuthModule } from "@/modules/auth/auth.module";
-import { PrismaModule } from './infra/prisma/prisma.module';
 import { JwtModule } from "@nestjs/jwt";
-import { MessagingModule } from './infra/messaging/messaging.module';
+import { AuthModule } from "@/modules/auth/auth.module";
+import { MessagingModule } from "./infra/messaging/messaging.module";
+import { PrismaModule } from "./infra/prisma/prisma.module";
 
 @Module({
 	imports: [
@@ -18,7 +18,7 @@ import { MessagingModule } from './infra/messaging/messaging.module';
 				signOptions: { expiresIn: "15m" }
 			})
 		}),
-		AuthModule,
+		AuthModule
 	]
 })
 export class AppModule {}
