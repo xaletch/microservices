@@ -1242,25 +1242,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lidproject/common@npm:^1.0.8":
-  version: 1.0.8
-  resolution: "@lidproject/common@npm:1.0.8"
+"@lidproject/common@npm:^1.0.10":
+  version: 1.0.10
+  resolution: "@lidproject/common@npm:1.0.10"
   peerDependencies:
-    "@lidproject/contracts": ^1.0.14
+    "@lidproject/contracts": ^1.0.21
     "@nestjs/common": ^11
     "@nestjs/config": ^12
     "@nestjs/microservices": ^11
-  checksum: 10/05f46eeab2f8a8196ecdf955c8cdbb6b98e0f9400d0f256c88c841694c7d41c9735cc057e8a3a3c4acd9e28b0e99242a9c864884785d2d98a4b4aeb319e5d843
+  checksum: 10/1abca08d804df7febb9b74067e10703aaedbf0c4acddfeb11d74f3dbd916a5dfa0090cf5f5ee294a89bc09a2d7e8be8564877b7a95f309e242b09509e24ab80d
   languageName: node
   linkType: hard
 
-"@lidproject/contracts@npm:^1.0.19":
-  version: 1.0.19
-  resolution: "@lidproject/contracts@npm:1.0.19"
+"@lidproject/contracts@npm:^1.0.21":
+  version: 1.0.21
+  resolution: "@lidproject/contracts@npm:1.0.21"
   dependencies:
     "@nestjs/microservices": "npm:^11"
     rxjs: "npm:^7.8.2"
-  checksum: 10/aa83c05ddb4852bcf2910746b1c1a41f82ae437efd5f6d6691f47b389f6ff605648b8d195d95f014c3a3b718a51d5ca9460ab80873eb9eefdec2d5bd05b66933
+  checksum: 10/310036e4c4710b5cc92eca62e17c38aa6703eaa93b629b26aa0e6bb7a558f442d4ca0c5adb620f4cb5c2a3cd004a6e78dc20989bf25c0acf1141b903ff3f6936
   languageName: node
   linkType: hard
 
@@ -4971,8 +4971,8 @@ __metadata:
     "@eslint/js": "npm:^9.18.0"
     "@grpc/grpc-js": "npm:^1.14.7"
     "@grpc/proto-loader": "npm:^0.8.1"
-    "@lidproject/common": "npm:^1.0.8"
-    "@lidproject/contracts": "npm:^1.0.19"
+    "@lidproject/common": "npm:^1.0.10"
+    "@lidproject/contracts": "npm:^1.0.21"
     "@lidproject/core": "npm:^1.0.9"
     "@nestjs/cli": "npm:^11.0.0"
     "@nestjs/common": "npm:^11.0.1"

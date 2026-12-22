@@ -14,7 +14,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     super({ adapter });
   }
 
-  async onModuleDestroy() {
+  async onModuleInit() {
     try {
       await this.$connect();
       this.logger.log("DB CONNECTION");
@@ -24,7 +24,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     }
   }
 
-  async onModuleInit() {
+  async onModuleDestroy() {
     try {
       await this.$disconnect();
       this.logger.log("DB DISCONNECT");

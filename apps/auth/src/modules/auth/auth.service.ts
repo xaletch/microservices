@@ -5,7 +5,6 @@ import { RpcException } from "@nestjs/microservices";
 import { RpcStatus } from "@lidproject/common";
 import { LoginRequest, LogoutRequest, RefreshRequest } from "@lidproject/contracts/gen/auth/v1/auth";
 import { TokenService } from "./token.service";
-import { JwtService } from "@nestjs/jwt";
 import { Prisma } from "@/infra/prisma/generated/client";
 import argon2 from "argon2";
 
@@ -13,7 +12,6 @@ import argon2 from "argon2";
 export class AuthService {
   constructor (
     private readonly authRepo: AuthRepo,
-    private readonly jwtService: JwtService,
     private readonly tokenService: TokenService,
   ) {}
 

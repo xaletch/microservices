@@ -8,12 +8,16 @@ datasource db {
   provider = "postgresql"
 }
 
-model Example {
-  id   String @id @default(uuid())
-  name String @unique
+model User {
+  id String @id
+
+  firstName String  @map("first_name")
+  lastName  String? @map("last_name")
+
+  avatar String?
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  @@map("examples")
+  @@map("users")
 }

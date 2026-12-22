@@ -4,6 +4,7 @@ import argon2 from "argon2";
 import { Account } from "@/infra/prisma/generated/client";
 import { PrismaService } from "@/infra";
 import { TokenService } from "./token.service";
+import { emitEvent } from "@/infra/messaging/outbox";
 
 @Injectable()
 export class AuthRepo {
@@ -22,7 +23,7 @@ export class AuthRepo {
     const { first_name, last_name, password, email, phone } = req;
     const pass = await argon2.hash(password);
 
-    const { account, outbox, refreshToken } = await this.prisma.$transaction(async (t) => {
+    const { account, refreshToken } = await this.prisma.$transaction(async (t) => {
       const account = await t.account.create({
         data: {
           email,
@@ -32,18 +33,12 @@ export class AuthRepo {
         select: { id: true }
       });
 
-      const outbox = await t.outbox.create({
-        data: {
-          type: "account.created",
-          payload: { id: account.id, first_name, last_name }
-        }
-      });
+      await emitEvent(t, "account.created", { id: account.id, first_name, last_name });
+
       const refreshToken = await this.tokenService.createRefresh(account.id, t);
 
-      return { account, outbox, refreshToken };
+      return { account, refreshToken };
     });
-
-    console.log([[account], [outbox], [refreshToken]]);
 
     return { accountId: account.id, refreshToken };
   }
