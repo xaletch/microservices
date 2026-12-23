@@ -1401,25 +1401,28 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lidproject/common@npm:^1.0.12":
-  version: 1.0.12
-  resolution: "@lidproject/common@npm:1.0.12"
+"@lidproject/common@npm:^1.0.14":
+  version: 1.0.14
+  resolution: "@lidproject/common@npm:1.0.14"
+  dependencies:
+    amqp-connection-manager: "npm:^5.0.1"
+    amqplib: "npm:^2.4.4"
   peerDependencies:
     "@lidproject/contracts": ^1.0.25
     "@nestjs/common": ^11
     "@nestjs/config": ^12
     "@nestjs/microservices": ^11
-  checksum: 10/714b88866af171d5d080408ed996a2a08eec2f77c9f9528476f1ecd763ce613fac80a89fe8e1b20994c21d234cb6848a5a97344c51aefb3592e781acf5b110ca
+  checksum: 10/61ff6880f6698ca568055aaa5c2267d47d16a30306e1951f5851cc25c48154dce94c31598b9276dbbdc8620e0d08d7fd2dc0b0e594e79f413cf915bf1868d879
   languageName: node
   linkType: hard
 
-"@lidproject/contracts@npm:^1.0.25":
-  version: 1.0.25
-  resolution: "@lidproject/contracts@npm:1.0.25"
+"@lidproject/contracts@npm:^1.0.26":
+  version: 1.0.26
+  resolution: "@lidproject/contracts@npm:1.0.26"
   dependencies:
     "@nestjs/microservices": "npm:^11"
     rxjs: "npm:^7.8.2"
-  checksum: 10/bc861d4f210fffb53b89ebb24500a9ea374daada183bec283d263544d94027c3d57ce7b5c296a269b23ff2ff1fabab2b6ebf0fc1632065143964004c86e6a0d2
+  checksum: 10/af1309c8b6fadffc0e1e68d8563b16f6920ba885760bb0c15396997ec0604be0e54c28f0c307b46c9f35184dc19ec1cbe1059345de142d0a63ea62059dd2431e
   languageName: node
   linkType: hard
 
@@ -8807,8 +8810,8 @@ __metadata:
     "@eslint/js": "npm:^9.18.0"
     "@grpc/grpc-js": "npm:^1.14.7"
     "@grpc/proto-loader": "npm:^0.8.1"
-    "@lidproject/common": "npm:^1.0.12"
-    "@lidproject/contracts": "npm:^1.0.25"
+    "@lidproject/common": "npm:^1.0.14"
+    "@lidproject/contracts": "npm:^1.0.26"
     "@lidproject/core": "npm:^1.0.9"
     "@nestjs/cli": "npm:^12.0.15"
     "@nestjs/common": "npm:^12.7.4"

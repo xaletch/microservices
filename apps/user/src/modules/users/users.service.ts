@@ -1,6 +1,6 @@
 import { RpcStatus } from "@lidproject/common";
 import { AccountCreated } from "@lidproject/contracts";
-import { UserMeResponse } from "@lidproject/contracts/gen/user/v1/user";
+import { UserResponse } from "@lidproject/contracts/gen/user/v1/user";
 import { Injectable } from "@nestjs/common";
 import { RpcException } from "@nestjs/microservices";
 import { UserRepo } from "./user.repo";
@@ -14,7 +14,7 @@ export class UsersService {
 		return undefined;
 	}
 
-	async me(id: string): Promise<UserMeResponse> {
+	async me(id: string): Promise<UserResponse> {
 		const user = await this.userRepo.getMe(id);
 
 		if (!user)

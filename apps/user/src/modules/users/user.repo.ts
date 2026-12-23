@@ -1,5 +1,5 @@
 import { AccountCreated } from "@lidproject/contracts";
-import { UserMeResponse } from "@lidproject/contracts/gen/user/v1/user";
+import { UserResponse } from "@lidproject/contracts/gen/user/v1/user";
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "@/infra";
 
@@ -15,7 +15,7 @@ export class UserRepo {
 		});
 	}
 
-	async getMe(id: string): Promise<UserMeResponse | null> {
+	async getMe(id: string): Promise<UserResponse | null> {
 		const user = await this.prisma.user.findUnique({
 			where: { id },
 			select: { id: true, firstName: true, lastName: true, avatar: true }
@@ -27,7 +27,7 @@ export class UserRepo {
 			id: user.id,
 			first_name: user.firstName,
 			last_name: user.lastName || undefined,
-			avatar: user.avatar || undefined
+			avatar: undefined
 		};
 	}
 }
