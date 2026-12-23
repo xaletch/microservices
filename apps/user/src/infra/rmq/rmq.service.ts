@@ -1,41 +1,44 @@
 import { Injectable, Logger } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import { RmqContext } from "@nestjs/microservices";
 import type { Channel, ConsumeMessage } from "amqplib";
 
 @Injectable()
 export class RmqService {
 	private readonly logger = new Logger(RmqService.name);
-	private readonly settled = new WeakSet<ConsumeMessage>();
+	private readonly queue: string;
 
-	ack(ctx: RmqContext): void {
-		this.settle(ctx, "ack", (ch, msg) => ch.ack(msg));
+	constructor(cfg: ConfigService) {
+		this.queue = cfg.getOrThrow<string>("RABBITMQ_QUEUE");
 	}
 
-	nack(ctx: RmqContext, requeue = false): void {
-		this.settle(ctx, requeue ? "nack requeue" : "nack drop", (ch, msg) =>
-			ch.nack(msg, false, requeue)
-		);
+	ack(ctx: RmqContext) {
+		(ctx.getChannelRef() as Channel).ack(ctx.getMessage() as ConsumeMessage);
 	}
 
-	private settle(
-		ctx: RmqContext,
-		label: string,
-		action: (ch: Channel, msg: ConsumeMessage) => void
-	): void {
-		const msg = ctx.getMessage() as ConsumeMessage | undefined;
-		if (!msg) {
-			this.logger.warn(`${label}: no message, pattern: ${ctx.getPattern()}`);
+	retryOrPark(ctx: RmqContext) {
+		const ch = ctx.getChannelRef() as Channel;
+		const msg = ctx.getMessage() as ConsumeMessage;
+
+		if (this.attempts(msg) + 1 >= 10) {
+			ch.sendToQueue(`${this.queue}.dlq`, msg.content, {
+				persistent: true,
+				headers: msg.properties.headers
+			});
+			ch.ack(msg);
+			this.logger.error(`PARK IN DLQ: ${ctx.getPattern()}`);
 			return;
 		}
 
-		if (this.settled.has(msg)) return;
-		this.settled.add(msg);
+		ch.nack(msg, false, false);
+	}
 
-		action(ctx.getChannelRef() as Channel, msg);
-
-		const line = `${label}, pattern: ${ctx.getPattern()}, tag: ${msg.fields.deliveryTag}`;
-		if (label === "nack drop") this.logger.error(line);
-		else if (label === "nack requeue") this.logger.warn(line);
-		else this.logger.debug(line);
+	private attempts(msg: ConsumeMessage): number {
+		const deaths = (msg.properties.headers?.["x-death"] ?? []) as {
+			queue: string;
+			reason: string;
+			count: number;
+		}[];
+		return deaths.find(d => d.queue === this.queue && d.reason === "rejected")?.count ?? 0;
 	}
 }

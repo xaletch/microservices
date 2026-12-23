@@ -9,11 +9,11 @@ async function bootstrap() {
 	const config = app.get(ConfigService);
 
 	createGrpcServer(app, config);
-	createRmqServer(app, config);
+	await createRmqServer(app, config);
 
 	app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
 
 	await app.startAllMicroservices();
 	await app.init();
 }
-bootstrap();
+void bootstrap();

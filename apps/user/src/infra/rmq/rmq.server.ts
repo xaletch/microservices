@@ -1,20 +1,32 @@
 import { type INestApplication } from "@nestjs/common";
 import { type ConfigService } from "@nestjs/config";
 import { MicroserviceOptions, Transport } from "@nestjs/microservices";
+import { setupRetryQueues } from "./rmq.topology";
 
-export function createRmqServer(app: INestApplication, cfg: ConfigService) {
+export async function createRmqServer(app: INestApplication, cfg: ConfigService) {
+	const url = cfg.getOrThrow<string>("RABBITMQ_URL");
+	const queue = cfg.getOrThrow<string>("RABBITMQ_QUEUE");
+
+	await setupRetryQueues(url, queue);
+
 	app.connectMicroservice<MicroserviceOptions>({
 		transport: Transport.RMQ,
 		options: {
-			urls: [cfg.getOrThrow<string>("RABBITMQ_URL")],
-			queue: cfg.getOrThrow<string>("RABBITMQ_QUEUE"),
-			wildcards: true,
+			urls: [url],
+			queue: queue,
 			exchange: "auth.events",
 			exchangeType: "topic",
-			queueOptions: { durable: true },
-			noAck: false,
 			prefetchCount: 5,
-			persistent: true
+			wildcards: true,
+			noAck: false,
+			persistent: true,
+			queueOptions: {
+				durable: true,
+				arguments: {
+					"x-dead-letter-exchange": "",
+					"x-dead-letter-routing-key": `${queue}.retry`
+				}
+			}
 		}
 	});
 }

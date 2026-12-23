@@ -13,7 +13,7 @@ export class AckInterceptor implements NestInterceptor {
 		return next.handle().pipe(
 			tap({
 				complete: () => this.rmq.ack(rmqCtx),
-				error: () => this.rmq.nack(rmqCtx, false)
+				error: () => this.rmq.retryOrPark(rmqCtx)
 			})
 		);
 	}
