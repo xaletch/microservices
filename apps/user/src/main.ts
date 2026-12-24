@@ -10,7 +10,7 @@ async function bootstrap() {
 	const config = app.get(ConfigService);
 
 	createGrpcServer(app, config);
-	await createRmqServer(app, { exchange: "auth.events", prefetchCount: 5, retryDelayMs: 30_000 });
+	await createRmqServer(app, { exchange: "auth.events", prefetchCount: 3, retryDelayMs: 30_000 });
 
 	app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
 

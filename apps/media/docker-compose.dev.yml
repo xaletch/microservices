@@ -1,0 +1,14 @@
+services:
+  media:
+    build: .
+    container_name: media
+    image: media-service
+    env_file:
+      - .env
+    restart: unless-stopped
+    networks:
+      - microservice
+
+networks:
+  microservice:
+    external: true
