@@ -7,6 +7,7 @@ import { UserClientGrpc } from "./user.grpc";
 @Module({
 	imports: [GrpcModule.register(["USER_PACKAGE"]), AuthModule],
 	controllers: [UserController],
-	providers: [UserClientGrpc]
+	providers: [UserClientGrpc],
+	exports: [UserClientGrpc]
 })
 export class UserModule {}

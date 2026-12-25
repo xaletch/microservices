@@ -1226,9 +1226,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lidproject/common@npm:^1.0.21":
-  version: 1.0.21
-  resolution: "@lidproject/common@npm:1.0.21"
+"@lidproject/common@npm:^1.0.22":
+  version: 1.0.22
+  resolution: "@lidproject/common@npm:1.0.22"
   dependencies:
     amqp-connection-manager: "npm:^5.0.1"
     amqplib: "npm:^2.4.4"
@@ -1238,23 +1238,23 @@ __metadata:
     "@nestjs/config": ^12.1.1
     "@nestjs/core": ^12.7.4
     "@nestjs/microservices": ^12.7.4
-  checksum: 10/4dd0314570738f963a0304bc380047bb51b7aa1b1133f3f19915d4715bb57ff2e00af490d3a3ddb0d7fdc5fdaf502828fade3531609d27c4c298fdcd6b5d5ae8
+  checksum: 10/9a81b71fbe890552a17a2bd03ab0d505c75a0aaea800dc8da92c87c65282cbe5ad50564a2b6748899a802e902fcac81db69d9bc94499fac9d2c34d33c2278203
   languageName: node
   linkType: hard
 
-"@lidproject/contracts@npm:^1.0.25":
-  version: 1.0.25
-  resolution: "@lidproject/contracts@npm:1.0.25"
+"@lidproject/contracts@npm:^1.0.28":
+  version: 1.0.28
+  resolution: "@lidproject/contracts@npm:1.0.28"
   dependencies:
     "@nestjs/microservices": "npm:^11"
     rxjs: "npm:^7.8.2"
-  checksum: 10/bc861d4f210fffb53b89ebb24500a9ea374daada183bec283d263544d94027c3d57ce7b5c296a269b23ff2ff1fabab2b6ebf0fc1632065143964004c86e6a0d2
+  checksum: 10/e5fbded03e304468fb56098a1ab61a896ef6e974a2bb7b717c3f2dacc2a27981d6c5dd59c202c52d4003cba314797c66bbf6749b0289f2df84c90af45d7d6f63
   languageName: node
   linkType: hard
 
-"@lidproject/core@npm:^1.0.9":
-  version: 1.0.9
-  resolution: "@lidproject/core@npm:1.0.9"
+"@lidproject/core@npm:^1.0.10":
+  version: 1.0.10
+  resolution: "@lidproject/core@npm:1.0.10"
   dependencies:
     "@trivago/prettier-plugin-sort-imports": "npm:^6.0.2"
   peerDependencies:
@@ -1265,7 +1265,7 @@ __metadata:
     prettier: ^3.10.1
     typescript: "*"
     typescript-eslint: "*"
-  checksum: 10/fc63072c67b19596ce792a580681b0f397e45512683bf3b65ff4466d0132cf9756cbda45aa98979848e9f03587caf48664df6b8f05ded6cfbd5d53b9411cd7d9
+  checksum: 10/2b3839cd2e1fa76ece7bd94c335a361cc01a55603479d6fd0d371fd4b8aa660dff0eb614d2e18dd2981329c4fcff99e97607feb9c71e353afea9b80e97f3bf45
   languageName: node
   linkType: hard
 
@@ -2858,6 +2858,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/multer@npm:^2.3.0":
+  version: 2.3.0
+  resolution: "@types/multer@npm:2.3.0"
+  dependencies:
+    "@types/express": "npm:*"
+  checksum: 10/93ba37a3301e551c2babc1cc11450a8918db54cfec2265441550ea917f62d862ef7b26094926f61ca612e08bfe24d3477bb52b016502172a9e6ab127967a1c25
+  languageName: node
+  linkType: hard
+
 "@types/node@npm:*, @types/node@npm:>=13.7.0":
   version: 26.6.12
   resolution: "@types/node@npm:26.6.12"
@@ -3653,9 +3662,9 @@ __metadata:
     "@eslint/js": "npm:^9.18.0"
     "@grpc/grpc-js": "npm:^1.14.7"
     "@grpc/proto-loader": "npm:^0.8.1"
-    "@lidproject/common": "npm:^1.0.21"
-    "@lidproject/contracts": "npm:^1.0.25"
-    "@lidproject/core": "npm:^1.0.9"
+    "@lidproject/common": "npm:^1.0.22"
+    "@lidproject/contracts": "npm:^1.0.28"
+    "@lidproject/core": "npm:^1.0.10"
     "@nestjs/cli": "npm:^12.0.15"
     "@nestjs/common": "npm:^12.7.4"
     "@nestjs/config": "npm:^12.1.1"
@@ -3675,6 +3684,7 @@ __metadata:
     "@types/bcrypt": "npm:^6"
     "@types/express": "npm:^5.0.0"
     "@types/jest": "npm:^29.5.14"
+    "@types/multer": "npm:^2.3.0"
     "@types/node": "npm:^22.10.7"
     "@types/passport-jwt": "npm:^4"
     "@types/pg": "npm:^8"

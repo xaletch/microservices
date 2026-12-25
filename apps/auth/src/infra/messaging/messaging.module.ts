@@ -1,15 +1,15 @@
+import { RmqModule } from "@lidproject/common";
 import { Global, Module } from "@nestjs/common";
 import { ScheduleModule } from "@nestjs/schedule";
+import { RMQ_EXCHANGE } from "./constants";
 import { MessagingService } from "./messaging.service";
 import { OutboxWorker } from "./outbox/_outbox.worker";
-import { RmqModule } from "@lidproject/common";
-import { RMQ_EXCHANGE } from "./constants";
 
 @Global()
 @Module({
 	imports: [
 		ScheduleModule.forRoot(),
-		RmqModule.register([RMQ_EXCHANGE]),
+		RmqModule.register([RMQ_EXCHANGE])
 		// ClientsModule.registerAsync([
 		// 	{
 		// 		name: "EVENTS_CLIENT",

@@ -21,11 +21,11 @@ export class UserController {
 			this.userClient.call("me", { id: accountId })
 		]);
 
-    return {
-      me: {
-        account: account.status === "fulfilled" ? account.value : null,
-        user: user.status === "fulfilled" ? user.value : null,
-      }
-    };
+		return {
+			me: {
+				account: account.status === "fulfilled" ? account.value : null,
+				user: user.status === "fulfilled" ? user.value : null
+			}
+		};
 	}
 }
