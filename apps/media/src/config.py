@@ -1,7 +1,7 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-  model_config = SettingsConfigDict(env_file=".env")
+  model_config = SettingsConfigDict(env_file=".env.development")
 
   rmq_url: str
   rmq_queue: str = "media.process"
@@ -11,5 +11,6 @@ class Settings(BaseSettings):
   minio_user: str
   minio_password: str
   minio_use_ssl: bool = False
+  avatars_bucket: str = "user-avatars"
 
 settings = Settings()

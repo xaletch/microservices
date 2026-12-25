@@ -1,7 +1,7 @@
 import amqp from "amqplib";
 
 async function main() {
-  const queue = process.env.RABBITMQ_QUEUE!;
+  const queue = "user-service.account-created";
   const conn = await amqp.connect(process.env.RABBITMQ_URL!);
 
 	try {
