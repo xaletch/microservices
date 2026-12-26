@@ -8,7 +8,6 @@ export class StorageService {
 	private client: S3Client;
 	private bucketName: string;
 	private publicUrl: string;
-	private readonly avatarsBucket: string = "user-avatars";
 
 	constructor(private readonly cs: ConfigService) {
 		this.bucketName = this.cs.getOrThrow<string>("UPLOADS_BUCKET");
@@ -32,6 +31,6 @@ export class StorageService {
 	}
 
 	getPublicAvatarUrl(key: string): string {
-		return `${this.publicUrl}/${this.avatarsBucket}/${key}`;
+		return `${this.publicUrl}/${key}`;
 	}
 }

@@ -44,7 +44,7 @@ export class MediaController {
 		await this.ss.upload(key, file.buffer, file.mimetype);
 
 		try {
-			await this.ucg.call("updateAvatar", {
+			const res = await this.ucg.call("updateAvatar", {
 				user_id: userId,
 				avatar_id: avatarId,
 				original_key: key
@@ -55,11 +55,11 @@ export class MediaController {
 				bucket: this.UPLOAD_BUCKET,
 				key
 			});
+
+			return res;
 		} catch (err) {
 			await this.ss.delete(key);
 			throw err;
 		}
-
-		return { success: true };
 	}
 }
