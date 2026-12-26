@@ -6,8 +6,11 @@ services:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=${POSTGRES_DB}
+      - USER_DB_PASSWORD=${USER_DB_PASSWORD}
+      - AUTH_DB_PASSWORD=${AUTH_DB_PASSWORD}
+      - DB_CREATEDB=CREATEDB
     ports:
-      - 5433:5432
+      - 127.0.0.1:5433:5432
     volumes:
       - ./db/init:/docker-entrypoint-initdb.d:ro
       - postgres_microservice_data:/var/lib/postgresql
@@ -19,8 +22,8 @@ services:
     image: rabbitmq:4.4.2-management
     restart: always
     ports:
-      - 5672:5672
-      - 15672:15672
+      - 127.0.0.1:5672:5672
+      - 127.0.0.1:15672:15672
     environment:
       - RABBITMQ_DEFAULT_USER=${RABBITMQ_DEFAULT_USER}
       - RABBITMQ_DEFAULT_PASS=${RABBITMQ_DEFAULT_PASS}

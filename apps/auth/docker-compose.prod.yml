@@ -1,0 +1,43 @@
+services:
+  auth-migrate:
+    build:
+      context: .
+      target: migrate
+    env_file:
+      - .env.production
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - microservice
+
+  auth:
+    container_name: auth
+    build:
+      context: .
+      target: production
+    image: auth-service
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    depends_on:
+      auth-migrate:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks:
+      - microservice
+
+networks:
+  microservice:
+    external: true
