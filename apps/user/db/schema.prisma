@@ -8,16 +8,35 @@ datasource db {
   provider = "postgresql"
 }
 
+enum AVATAR_STATUS {
+  PENDING
+  READY
+  FAILED
+}
+
 model User {
   id String @id
 
   firstName String  @map("first_name")
   lastName  String? @map("last_name")
 
-  avatar String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  avatar    Avatar?
+
+  @@map("users")
+}
+
+model Avatar {
+  id String @id
+
+  userId      String        @unique @map("user_id")
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  originalKey String        @map("original_key")
+  status      AVATAR_STATUS @default(PENDING)
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  @@map("users")
+  @@map("avatars")
 }
