@@ -1,5 +1,11 @@
 .venv
 **/__pycache__
 **/*.pyc
+
 .env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
 .git

@@ -1,12 +1,15 @@
-from infra import minio
+from config import settings
+from infra import storage
 from services.image_service import process_image
 
 def test_uploads_all_variants(monkeypatch, jpeg):
   uploaded = []
-  monkeypatch.setattr(minio, "download", lambda bucket, key: jpeg)
-  monkeypatch.setattr(minio, "upload", lambda bucket, key, *_: uploaded.append((bucket, key)))
+  monkeypatch.setattr(storage, "download", lambda bucket, key: jpeg)
+  monkeypatch.setattr(storage, "upload", lambda bucket, key, *_: uploaded.append((bucket, key)))
 
-  keys = process_image("uploads", "abc.png")
+  process_image("avatar-uploads", "abc.png", "abc")
 
-  assert keys == {v: f"abc/{v}.webp" for v in ("thumb", "sm", "md", "lg")}
-  assert uploaded == [("user-avatars", key) for key in keys.values()]
+  assert uploaded == [
+    (settings.avatars_bucket, f"abc/{variant}.webp")
+    for variant in ("thumb", "sm", "md", "lg")
+  ]
