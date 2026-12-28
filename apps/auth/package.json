@@ -28,7 +28,7 @@
 	"dependencies": {
 		"@grpc/grpc-js": "^1.14.7",
 		"@grpc/proto-loader": "^0.8.1",
-		"@lidproject/common": "^1.0.22",
+		"@lidproject/common": "^1.0.24",
 		"@lidproject/contracts": "^1.0.28",
 		"@lidproject/core": "^1.0.10",
 		"@nestjs/common": "^12.7.4",
@@ -42,6 +42,8 @@
 		"@nestjs/schedule": "^12.0.4",
 		"@prisma/adapter-pg": "^7.10.1",
 		"@prisma/client": "7",
+		"@prometheus-io/client": "^0.16.1",
+		"@willsoto/nestjs-prometheus": "^7.0.0",
 		"amqp-connection-manager": "^5.0.1",
 		"amqplib": "^2.4.4",
 		"argon2": "^0.45.3",

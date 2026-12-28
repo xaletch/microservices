@@ -1,8 +1,9 @@
 include:
-  - "../apps/gateway/docker-compose.prod.yml"
-  - "../apps/auth/docker-compose.prod.yml"
-  - "../apps/user/docker-compose.prod.yml"
-  - "../apps/media/docker-compose.prod.yml"
+  - ./docker-compose.monitoring.yml
+  - ../apps/gateway/docker-compose.prod.yml
+  - ../apps/auth/docker-compose.prod.yml
+  - ../apps/user/docker-compose.prod.yml
+  - ../apps/media/docker-compose.prod.yml
 
 services:
   nginx:
@@ -20,7 +21,7 @@ services:
 
   postgres:
     container_name: postgres
-    image: postgres:19.0
+    image: postgres:19.0 
     restart: unless-stopped
     environment:
       - POSTGRES_USER=${POSTGRES_USER}

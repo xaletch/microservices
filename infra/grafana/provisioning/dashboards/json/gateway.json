@@ -1,0 +1,56 @@
+{
+  "uid": "gateway",
+  "title": "Gateway",
+  "refresh": "10s",
+  "time": { "from": "now-30m", "to": "now" },
+  "fieldConfig": { "defaults": {}, "overrides": [] },
+  "panels": [
+    {
+      "id": 1, "type": "bargauge", "title": "Всего запросов: роут и статус",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 10 },
+      "options": { "orientation": "horizontal", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "refId": "A", "instant": true, "expr": "sum by (method, route, status) (http_request_duration_seconds_count)", "legendFormat": "{{method}} {{route}} → {{status}}" }]
+    },
+    {
+      "id": 2, "type": "bargauge", "title": "Всего gRPC: метод и код (0 = успех)",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 10 },
+      "options": { "orientation": "horizontal", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "refId": "A", "instant": true, "expr": "sum by (method, code) (grpc_client_duration_seconds_count)", "legendFormat": "{{method}} → {{code}}" }]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Запросов в минуту",
+      "gridPos": { "x": 0, "y": 10, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "custom": { "showPoints": "always" } }, "overrides": [] },
+      "targets": [{ "refId": "A", "expr": "sum by (route) (increase(http_request_duration_seconds_count[1m]))", "legendFormat": "{{route}}" }]
+    },
+    {
+      "id": 4, "type": "timeseries", "title": "Ошибки 5xx в минуту",
+      "gridPos": { "x": 12, "y": 10, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "custom": { "showPoints": "always" } }, "overrides": [] },
+      "targets": [{ "refId": "A", "expr": "sum by (route, status) (increase(http_request_duration_seconds_count{status=~\"5..\"}[1m]))", "legendFormat": "{{route}} {{status}}" }]
+    },
+    {
+      "id": 5, "type": "timeseries", "title": "p95 HTTP",
+      "gridPos": { "x": 0, "y": 18, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "unit": "s", "custom": { "showPoints": "always" } }, "overrides": [] },
+      "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, route) (rate(http_request_duration_seconds_bucket[5m])))", "legendFormat": "{{route}}" }]
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "p95 gRPC",
+      "gridPos": { "x": 12, "y": 18, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "unit": "s", "custom": { "showPoints": "always" } }, "overrides": [] },
+      "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, method) (rate(grpc_client_duration_seconds_bucket[5m])))", "legendFormat": "{{method}}" }]
+    },
+    {
+      "id": 7, "type": "timeseries", "title": "Сообщения в RabbitMQ (всего)",
+      "gridPos": { "x": 0, "y": 26, "w": 12, "h": 8 },
+      "targets": [{ "refId": "A", "expr": "sum by (pattern, result) (rmq_published_total)", "legendFormat": "{{pattern}} {{result}}" }]
+    },
+    {
+      "id": 8, "type": "timeseries", "title": "Память gateway",
+      "gridPos": { "x": 12, "y": 26, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "unit": "bytes" }, "overrides": [] },
+      "targets": [{ "refId": "A", "expr": "process_resident_memory_bytes{service=\"gateway\"}", "legendFormat": "память" }]
+    }
+  ]
+}
