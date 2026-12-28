@@ -13,6 +13,6 @@ async function bootstrap() {
 	app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
 
 	await app.startAllMicroservices();
-	await app.init();
+	await app.listen(config.getOrThrow<number>("METRICS_PORT"));
 }
 void bootstrap();

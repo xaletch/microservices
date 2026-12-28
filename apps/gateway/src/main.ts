@@ -1,3 +1,4 @@
+import { VersioningType } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
 import { GrpcExceptionFilter } from "@shared/filters";
@@ -8,6 +9,11 @@ import { AppModule } from "./app.module";
 async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
 	const config = app.get(ConfigService);
+
+	app.enableVersioning({
+		type: VersioningType.URI,
+		defaultVersion: ["1"]
+	});
 
 	app.use(cookieParser(config.getOrThrow<string>("COOKIE_SECRET")));
 

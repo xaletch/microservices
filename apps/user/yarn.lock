@@ -1671,9 +1671,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lidproject/common@npm:^1.0.21":
-  version: 1.0.21
-  resolution: "@lidproject/common@npm:1.0.21"
+"@lidproject/common@npm:^1.0.24":
+  version: 1.0.24
+  resolution: "@lidproject/common@npm:1.0.24"
   dependencies:
     amqp-connection-manager: "npm:^5.0.1"
     amqplib: "npm:^2.4.4"
@@ -1683,7 +1683,7 @@ __metadata:
     "@nestjs/config": ^12.1.1
     "@nestjs/core": ^12.7.4
     "@nestjs/microservices": ^12.7.4
-  checksum: 10/4dd0314570738f963a0304bc380047bb51b7aa1b1133f3f19915d4715bb57ff2e00af490d3a3ddb0d7fdc5fdaf502828fade3531609d27c4c298fdcd6b5d5ae8
+  checksum: 10/91cc198fcfd9df90bf0d34d1c7972522d51dc44a51b4f339a185aff9a0a5232615ea3ebb7220992f5705c202a2e395cd85444c48faa7aab65239e2731646d5a9
   languageName: node
   linkType: hard
 
@@ -9244,7 +9244,7 @@ __metadata:
     "@eslint/js": "npm:^9.18.0"
     "@grpc/grpc-js": "npm:^1.14.7"
     "@grpc/proto-loader": "npm:^0.8.1"
-    "@lidproject/common": "npm:^1.0.21"
+    "@lidproject/common": "npm:^1.0.24"
     "@lidproject/contracts": "npm:^1.0.28"
     "@lidproject/core": "npm:^1.0.10"
     "@nestjs/cli": "npm:^12.0.15"
