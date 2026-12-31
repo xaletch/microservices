@@ -8,10 +8,18 @@ scrape_configs:
         - gateway:8080
         labels:
           service: gateway
-      # - targets:
-      #   - auth:9100
-      #   labels:
-      #     service: auth
+      - targets:
+        - auth:9100
+        labels:
+          service: auth
+      - targets:
+        - user:9100
+        labels:
+          service: user
+      - targets:
+        - media:9100
+        labels:
+          service: media
 
   - job_name: postgres
     static_configs:

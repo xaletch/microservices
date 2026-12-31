@@ -7,12 +7,14 @@ import aio_pika
 from config import settings
 from worker.consumer import handle
 from infra.rabbit import declare_retry_queues
+from prometheus_client import start_http_server
 
 async def main() -> None:
   logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
   )
+  start_http_server(9100)
   connection = await aio_pika.connect_robust(settings.rmq_url)
   async with connection:
     channel = await connection.channel(on_return_raises=True)

@@ -8,9 +8,9 @@ async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
 	const config = app.get(ConfigService);
 
-	createGrpcServer(app, config);
-
 	app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
+
+	createGrpcServer(app, config);
 
 	await app.startAllMicroservices();
 	await app.listen(config.getOrThrow<number>("METRICS_PORT"));
