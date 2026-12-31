@@ -15,5 +15,5 @@ export function createGrpcServer(app: INestApplication, config: ConfigService) {
 			url: url,
 			loader: GRPC_LOADER
 		}
-	});
+	}, { inheritAppConfig: true });
 }

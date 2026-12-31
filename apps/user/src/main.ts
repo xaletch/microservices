@@ -9,14 +9,14 @@ import { AUTH_CONSUMER, MEDIA_CONSUMER } from "./shared/constants";
 async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
 	const config = app.get(ConfigService);
+	
+	app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
 
 	createGrpcServer(app, config);
 	await createRmqServer(app, AUTH_CONSUMER);
 	await createRmqServer(app, MEDIA_CONSUMER);
 
-	app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
-
 	await app.startAllMicroservices();
-	await app.init();
+	await app.listen(config.getOrThrow<number>("METRICS_PORT"));
 }
 void bootstrap();

@@ -17,7 +17,7 @@ export class MetricsMiddleware implements NestMiddleware {
 		const endTimer = this.histogram.startTimer();
 		this.inFlight.inc();
 
-		res.on("finish", () => {
+		res.on("close", () => {
 			this.inFlight.dec();
 
 			endTimer({

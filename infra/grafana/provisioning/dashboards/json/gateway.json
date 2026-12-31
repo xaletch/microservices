@@ -51,6 +51,15 @@
       "gridPos": { "x": 12, "y": 26, "w": 12, "h": 8 },
       "fieldConfig": { "defaults": { "unit": "bytes" }, "overrides": [] },
       "targets": [{ "refId": "A", "expr": "process_resident_memory_bytes{service=\"gateway\"}", "legendFormat": "память" }]
+    },
+    {
+      "id": 9,"type": "timeseries", "title": "gRPC на сервисах: метод и код",
+      "gridPos": { "x": 0, "y": 34, "w": 12, "h": 8 },
+      "targets": [{ "refId": "A", "expr": "sum by (service, method, code) (grpc_server_duration_seconds_count)", "legendFormat": "{{service}} {{method}} → {{code}}" }]
+    },
+    { "id": 10, "type": "timeseries", "title": "RMQ: обработано",
+      "gridPos": { "x": 12, "y": 34, "w": 12, "h": 8 },
+      "targets": [{ "refId": "A", "expr": "sum by (service, pattern, result) (rmq_consume_duration_seconds_count)", "legendFormat": "{{service}} {{pattern}} {{result}}" }]
     }
   ]
 }
